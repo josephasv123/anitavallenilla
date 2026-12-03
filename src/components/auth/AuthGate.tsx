@@ -354,12 +354,12 @@ const AuthScreen: React.FC<{ client: SupabaseClient; error: string }> = ({ clien
       >
         <defs>
           <linearGradient id="auth-shape-one" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#60a5fa" stopOpacity=".62" />
-            <stop offset="1" stopColor="#a855f7" stopOpacity=".12" />
+            <stop offset="0" stopColor="#f4a6c2" stopOpacity=".62" />
+            <stop offset="1" stopColor="#c93a72" stopOpacity=".12" />
           </linearGradient>
           <linearGradient id="auth-shape-two" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#c084fc" stopOpacity=".56" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity=".12" />
+            <stop offset="0" stopColor="#f8ccdd" stopOpacity=".56" />
+            <stop offset="1" stopColor="#962848" stopOpacity=".12" />
           </linearGradient>
         </defs>
         <g opacity=".55">
