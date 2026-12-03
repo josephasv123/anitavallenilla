@@ -342,7 +342,7 @@ export const SettingsView: React.FC<{
                   />
                 ) : (
                   <img
-                    src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.svg`}
+                    src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.png`}
                     alt="Logo de Anita Vallenilla"
                     className="h-20 w-28 rounded-2xl border border-slate-200 bg-white object-contain shadow-xs"
                   />

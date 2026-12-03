@@ -48,7 +48,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ pendingVerificationCount }) =>
         className="flex min-h-[64px] items-center gap-3 rounded-2xl px-2 text-left"
       >
         <img
-          src={db.settings.logoDataUrl || `${import.meta.env.BASE_URL}logo-anita-vallenilla.svg`}
+          src={db.settings.logoDataUrl || `${import.meta.env.BASE_URL}logo-anita-vallenilla.png`}
           alt=""
           className="h-12 w-14 shrink-0 rounded-xl bg-white object-contain p-0.5 shadow-sm"
         />

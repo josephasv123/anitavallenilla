@@ -1,6 +1,15 @@
-const CACHE_NAME = 'danzagest-pwa-v2';
+const CACHE_NAME = 'danzagest-pwa-v3';
 const APP_BASE = self.registration.scope;
-const APP_SHELL = ['', 'index.html', 'manifest.webmanifest', 'icon.svg', 'logo-anita-vallenilla.svg', 'icon-192.png', 'apple-touch-icon.png']
+const APP_SHELL = [
+  '',
+  'index.html',
+  'manifest.webmanifest',
+  'favicon.ico',
+  'logo-anita-vallenilla.png',
+  'icon-192.png',
+  'icon-512.png',
+  'apple-touch-icon.png',
+]
   .map((path) => new URL(path, APP_BASE).toString());
 
 self.addEventListener('install', (event) => {

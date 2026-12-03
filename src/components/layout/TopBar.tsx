@@ -10,7 +10,7 @@ export const TopBar: React.FC = () => {
       <div className="mx-auto flex min-h-14 max-w-[1200px] items-center justify-between gap-2 px-4 pb-2 pt-1.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <img
-            src={db.settings.logoDataUrl || `${import.meta.env.BASE_URL}logo-anita-vallenilla.svg`}
+            src={db.settings.logoDataUrl || `${import.meta.env.BASE_URL}logo-anita-vallenilla.png`}
             alt=""
             className="h-9 w-11 shrink-0 rounded-lg bg-white object-contain shadow-sm"
           />

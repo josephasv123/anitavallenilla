@@ -393,7 +393,7 @@ const AuthScreen: React.FC<{ client: SupabaseClient; error: string }> = ({ clien
       <div className="auth-layout">
         <section className="auth-welcome" aria-labelledby="auth-welcome-title">
           <img
-            src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.svg`}
+            src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.png`}
             alt="Academia Anita Vallenilla"
             className="auth-logo"
           />
@@ -574,7 +574,7 @@ const GateMessage: React.FC<{
   <main className="flex min-h-dvh items-center justify-center bg-[var(--bg)] px-4 py-8">
     <section className="w-full max-w-lg rounded-[28px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-card sm:p-8">
       <img
-        src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.svg`}
+        src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.png`}
         alt=""
         className="mx-auto mb-5 h-16 w-28 object-contain"
       />

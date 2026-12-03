@@ -556,11 +556,9 @@ select {
 
 .auth-logo {
   display: block;
-  width: 154px;
-  height: 108px;
-  border-radius: 12px;
-  object-fit: cover;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.2);
+  width: 180px;
+  height: 145px;
+  object-fit: contain;
 }
 
 .auth-welcome-copy {
@@ -816,9 +814,8 @@ select {
   }
 
   .auth-logo {
-    width: 112px;
-    height: 78px;
-    border-radius: 9px;
+    width: 136px;
+    height: 110px;
   }
 
   .auth-welcome-copy {
