@@ -312,6 +312,7 @@ const AuthScreen: React.FC<{ client: SupabaseClient; error: string }> = ({ clien
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState('');
   const [notice, setNotice] = useState('');
+  const emailInputRef = useRef<HTMLInputElement>(null);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -343,78 +344,144 @@ const AuthScreen: React.FC<{ client: SupabaseClient; error: string }> = ({ clien
   };
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[var(--bg)] px-4 py-8">
-      <section className="w-full max-w-md rounded-[28px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-card sm:p-8">
-        <div className="mb-6 text-center">
+    <main className="auth-screen">
+      <svg
+        className="auth-art"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="auth-shape-one" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#60a5fa" stopOpacity=".62" />
+            <stop offset="1" stopColor="#a855f7" stopOpacity=".12" />
+          </linearGradient>
+          <linearGradient id="auth-shape-two" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#c084fc" stopOpacity=".56" />
+            <stop offset="1" stopColor="#3b82f6" stopOpacity=".12" />
+          </linearGradient>
+        </defs>
+        <g opacity=".55">
+          <rect x="420" y="-20" width="12" height="280" rx="6" fill="url(#auth-shape-one)" />
+          <rect x="448" y="-20" width="12" height="280" rx="6" fill="url(#auth-shape-one)" />
+          <rect
+            x="1280"
+            y="60"
+            width="75"
+            height="360"
+            rx="37.5"
+            transform="rotate(42 1280 60)"
+            fill="url(#auth-shape-one)"
+          />
+          <path
+            d="M720 480L810 310C835 265 895 280 895 330V620"
+            stroke="url(#auth-shape-two)"
+            strokeWidth="14"
+            strokeLinecap="round"
+          />
+          <path
+            d="M480 920L660 660L860 920"
+            stroke="url(#auth-shape-two)"
+            strokeWidth="24"
+            strokeLinejoin="round"
+          />
+          <circle cx="1220" cy="830" r="140" stroke="url(#auth-shape-one)" strokeWidth="45" />
+        </g>
+      </svg>
+
+      <div className="auth-layout">
+        <section className="auth-welcome" aria-labelledby="auth-welcome-title">
           <img
             src={`${import.meta.env.BASE_URL}logo-anita-vallenilla.svg`}
             alt="Academia Anita Vallenilla"
-            className="mx-auto mb-4 h-20 w-32 object-contain"
+            className="auth-logo"
           />
-          <p className="text-sm font-semibold text-[var(--primary)]">Gestión segura de academia</p>
-          <h1 className="mt-1 text-3xl font-bold text-[var(--text)]">
-            {mode === 'login' ? 'Inicia sesión' : 'Crea tu cuenta'}
-          </h1>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
-            Cada cuenta solo puede consultar los datos de su academia.
-          </p>
-        </div>
-
-        <form onSubmit={submit} className="space-y-4">
-          <label className="block text-sm font-semibold text-[var(--text)]">
-            Correo electrónico
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="mt-1.5 min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--primary)]"
-            />
-          </label>
-          <label className="block text-sm font-semibold text-[var(--text)]">
-            Contraseña
-            <input
-              type="password"
-              required
-              minLength={8}
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="mt-1.5 min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-base text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--primary)]"
-            />
-          </label>
-          {(formError || error) && (
-            <p role="alert" className="rounded-xl bg-[var(--danger-bg)] p-3 text-sm text-[var(--danger)]">
-              {formError || error}
+          <div className="auth-welcome-copy">
+            <p className="auth-eyebrow">Academia de baile · Venezuela</p>
+            <h1 id="auth-welcome-title">¡Bienvenida!</h1>
+            <span className="auth-divider" aria-hidden="true" />
+            <p className="auth-description">
+              Organiza alumnas, pagos y vestuarios desde un solo lugar. Más tiempo para acompañar cada paso.
             </p>
-          )}
-          {notice && (
-            <p role="status" className="rounded-xl bg-[var(--success-bg)] p-3 text-sm text-[var(--success)]">
-              {notice}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={loading}
-            className="min-h-12 w-full rounded-xl bg-[var(--primary)] px-4 font-bold text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-60"
-          >
-            {loading ? 'Un momento…' : mode === 'login' ? 'Entrar' : 'Crear cuenta'}
-          </button>
-        </form>
+            <button
+              type="button"
+              className="auth-learn-button"
+              onClick={() => emailInputRef.current?.focus()}
+            >
+              Acceder a mi cuenta
+            </button>
+          </div>
+          <p className="auth-welcome-footnote">Tu academia, siempre en movimiento.</p>
+        </section>
 
-        <button
-          type="button"
-          onClick={() => {
-            setMode((current) => current === 'login' ? 'signup' : 'login');
-            setFormError('');
-            setNotice('');
-          }}
-          className="mt-5 min-h-11 w-full text-sm font-semibold text-[var(--primary)]"
-        >
-          {mode === 'login' ? '¿Primera vez? Crear cuenta' : 'Ya tengo cuenta'}
-        </button>
-      </section>
+        <section className="auth-card" aria-labelledby="auth-form-title">
+          <div className="auth-card-heading">
+            <p className="auth-eyebrow">Gestión segura de academia</p>
+            <h2 id="auth-form-title">
+              {mode === 'login' ? <>Inicia <span>sesión</span></> : <>Crea tu <span>cuenta</span></>}
+            </h2>
+            <p>Ingresa con el correo vinculado a tu academia.</p>
+          </div>
+
+          <form onSubmit={submit} className="auth-form">
+            <label className="auth-field">
+              <span>Correo electrónico</span>
+              <input
+                ref={emailInputRef}
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="tu@academia.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className="auth-input"
+              />
+            </label>
+            <label className="auth-field">
+              <span>Contraseña</span>
+              <input
+                type="password"
+                required
+                minLength={8}
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                placeholder="••••••••"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="auth-input"
+              />
+            </label>
+            {(formError || error) && (
+              <p role="alert" className="auth-feedback auth-feedback-error">
+                {formError || error}
+              </p>
+            )}
+            {notice && (
+              <p role="status" className="auth-feedback auth-feedback-success">
+                {notice}
+              </p>
+            )}
+            <button type="submit" disabled={loading} className="auth-submit">
+              {loading ? 'Un momento…' : mode === 'login' ? 'Entrar al sistema' : 'Crear cuenta'}
+            </button>
+          </form>
+
+          <div className="auth-switch">
+            <span>{mode === 'login' ? '¿Primera vez aquí?' : '¿Ya tienes una cuenta?'}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setMode((current) => current === 'login' ? 'signup' : 'login');
+                setFormError('');
+                setNotice('');
+              }}
+            >
+              {mode === 'login' ? 'Crear cuenta' : 'Iniciar sesión'}
+            </button>
+          </div>
+          <p className="auth-card-footnote">Acceso privado · Tus datos permanecen protegidos</p>
+        </section>
+      </div>
     </main>
   );
 };
