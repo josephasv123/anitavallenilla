@@ -13,7 +13,7 @@ No uses una clave `secret` ni `service_role` en el navegador. El esquema debe es
 
 ## GitHub Pages
 
-Configura el repositorio para publicar desde **GitHub Actions**. En **Settings → Secrets and variables → Actions → Variables**, crea:
+En un repositorio privado, GitHub Pages requiere un plan compatible. Configura **Settings → Pages → Build and deployment → Source: GitHub Actions**. Si el primer intento falló antes de habilitar Pages, entra a **Actions → Deploy to GitHub Pages → Run workflow** para lanzarlo nuevamente. Después, cada push a `main` publica el sitio. En **Settings → Secrets and variables → Actions → Variables**, crea:
 
 - `VITE_SUPABASE_URL`: URL del proyecto Supabase.
 - `VITE_SUPABASE_ANON_KEY`: clave publicable de Supabase.
