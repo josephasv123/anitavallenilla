@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" role="img" aria-labelledby="title">
+  <title id="title">Anita Vallenilla</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f001b"/>
+      <stop offset="0.55" stop-color="#790027"/>
+      <stop offset="1" stop-color="#4c0019"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.32" stop-color="#c5c7ce"/>
+      <stop offset="0.56" stop-color="#f8e9eb"/>
+      <stop offset="0.8" stop-color="#8f929d"/>
+      <stop offset="1" stop-color="#f9f9fb"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feOffset dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="420" rx="18" fill="url(#background)"/>
+  <g fill="url(#silver)" stroke="#f4e9ec" stroke-width="2" filter="url(#shadow)" font-family="Georgia, 'Times New Roman', serif" font-weight="700">
+    <text x="114" y="286" font-size="296" letter-spacing="-48">A</text>
+    <text x="258" y="286" font-size="296" letter-spacing="-36">V</text>
+  </g>
+  <text x="300" y="368" text-anchor="middle" fill="#f3e8ec" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="1.5">ANITA VALLENILLA</text>
+</svg>

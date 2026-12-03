@@ -1,0 +1,31 @@
+{
+  "name": "Academia Anita Vallenilla",
+  "short_name": "Anita Vallenilla",
+  "description": "Sistema de gestión administrativa, mensualidades, verificación bancaria y vestuarios para academia de baile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#4f001b",
+  "theme_color": "#790027",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
